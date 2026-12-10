@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#092b24">
+<title>Christmas Magic 2076</title>
+<style>
+:root{
+  --green:#073b30; --deep:#041d1b; --red:#b51f36; --gold:#ffd978;
+  --cream:#fff8e9; --mint:#b9f4d5;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; color:var(--cream);
+  font-family:Georgia,"Times New Roman",serif;
+  background:
+    radial-gradient(circle at 15% 15%,rgba(255,217,120,.18),transparent 22%),
+    radial-gradient(circle at 85% 20%,rgba(90,220,185,.18),transparent 24%),
+    linear-gradient(145deg,#041d1b 0%,#07513e 52%,#092b24 100%);
+  overflow-x:hidden;
+}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.flake{position:absolute;top:-20px;color:#fff;opacity:.8;animation:fall linear infinite;text-shadow:0 0 8px white}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.wrap{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:30px 16px}
+.card{
+  width:min(680px,100%); padding:clamp(24px,5vw,48px);
+  text-align:center; border:2px solid rgba(255,217,120,.75); border-radius:28px;
+  background:linear-gradient(155deg,rgba(5,44,35,.94),rgba(7,28,29,.94));
+  box-shadow:0 0 0 7px rgba(255,217,120,.08),0 25px 80px rgba(0,0,0,.4),inset 0 0 40px rgba(255,217,120,.07);
+  position:relative;
+}
+.card:before,.card:after{content:"✦";position:absolute;color:var(--gold);font-size:28px;top:18px}
+.card:before{left:22px}.card:after{right:22px}
+.topline{font:700 12px Arial,sans-serif;letter-spacing:4px;color:var(--mint);text-transform:uppercase}
+h1{font-size:clamp(38px,8vw,66px);line-height:1.02;margin:15px 0 8px;color:var(--gold);text-shadow:0 3px 0 #7e4c17,0 0 22px rgba(255,217,120,.35)}
+.subtitle{font:16px/1.5 Arial,sans-serif;color:#e4f6e9;margin:0 auto 25px;max-width:470px}
+.tree{font-size:76px;line-height:1.2;filter:drop-shadow(0 0 14px rgba(255,220,130,.45));margin:6px 0 18px;animation:glow 2.8s ease-in-out infinite alternate}
+@keyframes glow{to{filter:drop-shadow(0 0 25px rgba(255,220,130,.9))}}
+label{display:block;font:700 14px Arial,sans-serif;color:var(--gold);margin:0 0 9px}
+input{
+  width:min(390px,100%);padding:16px 18px;border-radius:14px;border:2px solid #d5b66b;
+  background:#fffaf0;color:#17352c;font-size:18px;text-align:center;outline:none;
+}
+input:focus{box-shadow:0 0 0 4px rgba(255,217,120,.2)}
+button{
+  border:0;border-radius:999px;padding:15px 25px;margin:14px 6px 0;cursor:pointer;
+  background:linear-gradient(135deg,#ffe9a8,#e6ad45);color:#4b2510;
+  font:700 14px Arial,sans-serif;letter-spacing:1px;box-shadow:0 5px 0 #9c6427,0 10px 24px rgba(0,0,0,.25);
+  transition:transform .15s,filter .15s;
+}
+button:hover{transform:translateY(-2px);filter:brightness(1.06)}
+button:active{transform:translateY(2px);box-shadow:0 2px 0 #9c6427}
+.secondary{background:transparent;color:var(--cream);border:1px solid rgba(255,255,255,.45);box-shadow:none}
+#result{display:none;margin:26px auto 0;padding:24px 20px;max-width:510px;border-radius:20px;background:rgba(255,248,233,.1);border:1px solid rgba(255,217,120,.55);animation:appear .5s ease}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+#wishTitle{font-size:clamp(25px,5vw,38px);color:var(--gold);margin:0 0 12px}
+#wishText{font:17px/1.65 Arial,sans-serif;color:#fff9eb;margin:0}
+.signature{margin-top:18px;color:var(--mint);font:italic 16px Georgia,serif}
+.footer{margin-top:28px;font:11px Arial,sans-serif;letter-spacing:2px;color:rgba(255,255,255,.6)}
+#message{min-height:20px;color:#ffdca0;font:13px Arial,sans-serif;margin-top:8px}
+@media(max-width:480px){.card{padding:26px 18px}.tree{font-size:62px}.topline{letter-spacing:2px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+<main class="wrap">
+<section class="card" aria-label="Personal Christmas greeting generator">
+  <div class="topline">A little bit of future magic</div>
+  <h1>Christmas<br>Magic 2076</h1>
+  <p class="subtitle">A little festive message, made just for you. Enter your name and discover your Christmas wish!</p>
+  <div class="tree" aria-hidden="true">🎄</div>
+  <form id="wishForm">
+    <label for="name">WHAT'S YOUR NAME?</label>
+    <input id="name" name="name" maxlength="24" autocomplete="given-name" placeholder="Type your name here" required>
+    <br>
+    <button type="submit">MAKE MY WISH ✨</button>
+    <div id="message" aria-live="polite"></div>
+  </form>
+  <section id="result" aria-live="polite">
+    <h2 id="wishTitle"></h2>
+    <p id="wishText"></p>
+    <div class="signature">With joy from Smart Christmas Tree 2076 ✨</div>
+    <button type="button" class="secondary" id="again">ANOTHER WISH ↻</button>
+  </section>
+  <div class="footer">ONE SCHOOL • HUNDREDS OF DREAMS • ONE CHRISTMAS TREE</div>
+</section>
+</main>
+<script>
+const wishes = [
+  "May your year be filled with bright ideas, kind people and wonderful surprises. Keep being curious — your future is full of possibilities!",
+  "May you discover new places, learn amazing things and find the courage to follow your biggest dreams. Your next chapter starts now!",
+  "Wishing you a year full of laughter, friendship and little moments that become unforgettable memories. Let your light shine!",
+  "May every challenge turn into a new opportunity and every day bring a reason to smile. The future needs your imagination!",
+  "May your dreams grow bigger, your confidence grow stronger and your days sparkle with happiness. Make this year extraordinary!",
+  "Wishing you creative ideas, exciting adventures and people who believe in you. You can make the world a little brighter!",
+  "May your year be as magical as a snowy night and as bright as a thousand Christmas lights. Believe in the wonderful things ahead!",
+  "Here's to new discoveries, brave choices and joyful moments. Never stop learning, creating and making a difference!"
+];
+const form=document.getElementById('wishForm');
+const input=document.getElementById('name');
+const result=document.getElementById('result');
+const title=document.getElementById('wishTitle');
+const text=document.getElementById('wishText');
+const message=document.getElementById('message');
+let last=-1;
+function makeWish(){
+  const name=input.value.trim().replace(/\s+/g,' ');
+  if(!name){message.textContent="Please enter your name first.";input.focus();return;}
+  if(!/^[\p{L}\p{M}][\p{L}\p{M}\s'’-]{0,23}$/u.test(name)){
+    message.textContent="Please use letters for your name.";input.focus();return;
+  }
+  let index=Math.floor(Math.random()*wishes.length);
+  if(wishes.length>1 && index===last) index=(index+1)%wishes.length;
+  last=index;
+  title.textContent=`Merry Christmas, ${name}! 🎁`;
+  text.textContent=wishes[index];
+  message.textContent="";
+  result.style.display="block";
+  result.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+form.addEventListener('submit',e=>{e.preventDefault();makeWish();});
+document.getElementById('again').addEventListener('click',makeWish);
+const snow=document.getElementById('snow');
+for(let i=0;i<42;i++){
+  const f=document.createElement('span');f.className='flake';f.textContent=Math.random()>.5?'❄':'✦';
+  f.style.left=Math.random()*100+'%';f.style.fontSize=(8+Math.random()*13)+'px';
+  f.style.animationDuration=(8+Math.random()*14)+'s';f.style.animationDelay=(-Math.random()*20)+'s';
+  snow.appendChild(f);
+}
+</script>
+</body>
+</html>
