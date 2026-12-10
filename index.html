@@ -53,6 +53,9 @@ button{
 button:hover{transform:translateY(-2px);filter:brightness(1.06)}
 button:active{transform:translateY(2px);box-shadow:0 2px 0 #9c6427}
 .secondary{background:transparent;color:var(--cream);border:1px solid rgba(255,255,255,.45);box-shadow:none}
+.music-btn{background:linear-gradient(135deg,#d7f6e6,#8bd8b1);color:#073b30;box-shadow:0 5px 0 #397d60,0 10px 24px rgba(0,0,0,.2)}
+.music-credit{font:11px/1.5 Arial,sans-serif;color:rgba(255,255,255,.62);margin:10px auto 0;max-width:480px}
+.music-credit a{color:#ffe6a3}
 #result{display:none;margin:26px auto 0;padding:24px 20px;max-width:510px;border-radius:20px;background:rgba(255,248,233,.1);border:1px solid rgba(255,217,120,.55);animation:appear .5s ease}
 @keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 #wishTitle{font-size:clamp(25px,5vw,38px);color:var(--gold);margin:0 0 12px}
@@ -72,6 +75,11 @@ button:active{transform:translateY(2px);box-shadow:0 2px 0 #9c6427}
   <h1>Christmas<br>Magic 2076</h1>
   <p class="subtitle">A little festive message, made just for you. Enter your name and discover your Christmas wish!</p>
   <div class="tree" aria-hidden="true">🎄</div>
+  <button type="button" class="music-btn" id="musicToggle" aria-pressed="false">♫ PLAY JINGLE BELLS</button>
+  <audio id="jingleAudio" preload="none" loop>
+    <source src="https://upload.wikimedia.org/wikipedia/commons/4/4d/Jingle_Bells_%28ISRC_USUAN1100187%29.mp3" type="audio/mpeg">
+  </audio>
+  <div class="music-credit">Music: “Jingle Bells” — Kevin MacLeod, licensed under <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>.</div>
   <form id="wishForm">
     <label for="name">WHAT'S YOUR NAME?</label>
     <input id="name" name="name" maxlength="24" autocomplete="given-name" placeholder="Type your name here" required>
@@ -105,6 +113,17 @@ const result=document.getElementById('result');
 const title=document.getElementById('wishTitle');
 const text=document.getElementById('wishText');
 const message=document.getElementById('message');
+const jingleAudio=document.getElementById('jingleAudio');
+const musicToggle=document.getElementById('musicToggle');
+musicToggle.addEventListener('click', async ()=>{
+  if(jingleAudio.paused){
+    try{ await jingleAudio.play(); musicToggle.textContent='♫ PAUSE MUSIC'; musicToggle.setAttribute('aria-pressed','true'); }
+    catch(err){ musicToggle.textContent='TAP TO TRY AGAIN'; message.textContent='Music could not start. Check your internet connection and tap again.'; }
+  }else{
+    jingleAudio.pause(); musicToggle.textContent='♫ PLAY JINGLE BELLS'; musicToggle.setAttribute('aria-pressed','false');
+  }
+});
+jingleAudio.addEventListener('ended',()=>{musicToggle.textContent='♫ PLAY JINGLE BELLS';musicToggle.setAttribute('aria-pressed','false');});
 let last=-1;
 function makeWish(){
   const name=input.value.trim().replace(/\s+/g,' ');
